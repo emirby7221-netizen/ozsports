@@ -21,7 +21,7 @@ harita = {(p["sezon"], int(p["hafta"])): p for p in veri.get("programlar", [])}
 
 def hafta_cek(sezon: str, hafta: int):
     slug = sezon.replace("/", "-")
-     url = "https://" + "greysportstv.com" + "/spor-toto/" + slug + "/" + str(hafta)
+    url = "https://" + "greysportstv.com" + "/spor-toto/" + slug + "/" + str(hafta)
     r = requests.get(url, headers=HEADERS, timeout=20)
     if r.status_code != 200:
         return None
