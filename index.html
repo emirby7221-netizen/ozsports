@@ -114,6 +114,41 @@ th.c-skor,th.c-gun,th.c-saat{font-family:var(--ui);font-weight:700;font-size:11.
   <script src="/_sdk/d44f5e0fd5063d99.data_sdk.js" type="text/javascript" integrity="sha512-fBLEtg2fmejJnKf5BFBq8nKjE18yD6tcctr7bkphZK8unNZ3BNffTqTcGrNqUJwV1/Pf15/8Taz2b1hZWOiH6A=="></script>
   <script src="/_sdk/24585ec56b6c983a.editing_sdk.js" type="text/javascript" integrity="sha512-vO8Ke9lfnce8Y0IieujYvAhJZsJA9YCHjis7h88oHxxbib634Ib8/+IripNW3Ids93unbk079lUwIDeVK6zCGA=="></script>
   <script src="/_sdk/8c0bcf9a2044e029.resizing_sdk.js" type="text/javascript" integrity="sha512-4WcpdBh0fVQl8z7bm4g4dWfREUngICA2Zd49rtr3/PaKJ4YGDWJ3UVRa1RNpFdw8vOW8Ox1Yx8TzrGU1C0cQxg=="></script>
+  <style id="sade-gorunum-stil">
+  .pickers,
+  #weeks,
+  .card-h {
+    display: none !important;
+  }
+  .sade-filtre-cubugu {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .sade-filtre-cubugu > select {
+    width: auto !important;
+    min-width: 135px !important;
+    flex: 0 0 auto !important;
+  }
+</style>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const sezonSelect = document.getElementById("season");
+    const haftaSelect = document.getElementById("week");
+    const aramaInput = document.querySelector('input[placeholder*="Takım"]');
+    if (!sezonSelect || !haftaSelect || !aramaInput) return;
+
+    const filtreCubugu =
+      aramaInput.closest("div")?.parentElement || aramaInput.parentElement;
+    if (!filtreCubugu) return;
+
+    filtreCubugu.classList.add("sade-filtre-cubugu");
+    filtreCubugu.insertBefore(haftaSelect, filtreCubugu.firstChild);
+    filtreCubugu.insertBefore(sezonSelect, filtreCubugu.firstChild);
+  });
+</script>
+
  </head>
  <body>
   <div class="wrap">
