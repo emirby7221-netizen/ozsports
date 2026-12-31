@@ -1031,8 +1031,8 @@ if (location.search.indexOf("canli-test=1") !== -1) canlilar.push({ mac: "Leeds 
   });
 </script>
   <style id="oz-beyaz-gold-tema">
-  html,
-  body {
+  html[data-oz-tema="acik"],
+  html[data-oz-tema="acik"] body {
     color: #1c1917 !important;
     background-color: #f7f6f2 !important;
     background-image:
@@ -1042,112 +1042,201 @@ if (location.search.indexOf("canli-test=1") !== -1) canlilar.push({ mac: "Leeds 
     background-size: 100% 100%, 100% 100%, 26px 26px !important;
     background-attachment: fixed !important;
   }
-  .oz-marka {
+  html[data-oz-tema="acik"] .oz-marka {
     background: rgba(255, 255, 255, 0.88) !important;
     border-color: rgba(184, 137, 45, 0.38) !important;
     color: #1c1917 !important;
     box-shadow: 0 6px 18px rgba(166, 124, 38, 0.10) !important;
   }
-  .oz-marka-nokta {
+  html[data-oz-tema="acik"] .oz-marka-nokta {
     background: #c59b27 !important;
     box-shadow: 0 0 10px rgba(212, 175, 55, 0.65) !important;
   }
-  #title,
-  header h1 {
+  html[data-oz-tema="acik"] #title,
+  html[data-oz-tema="acik"] header h1 {
     color: #1c1917 !important;
   }
-  header p,
-  .sub {
+  html[data-oz-tema="acik"] header p,
+  html[data-oz-tema="acik"] .sub {
     color: #57534e !important;
   }
-  .card {
+  html[data-oz-tema="acik"] .card {
     background: rgba(255, 255, 255, 0.88) !important;
     border: 1px solid rgba(184, 137, 45, 0.28) !important;
     box-shadow: 0 22px 50px rgba(28, 25, 23, 0.08), inset 0 1px 0 #ffffff !important;
   }
-  .oz-ust-bar {
+  html[data-oz-tema="acik"] .oz-ust-bar {
     border-bottom-color: rgba(184, 137, 45, 0.20) !important;
   }
-  .oz-dd-tetik,
-  .oz-ust-bar input,
-  .oz-ust-bar > button,
-  .oz-yildiz-filtre {
+  html[data-oz-tema="acik"] .oz-dd-tetik,
+  html[data-oz-tema="acik"] .oz-ust-bar input,
+  html[data-oz-tema="acik"] .oz-ust-bar > button,
+  html[data-oz-tema="acik"] .oz-yildiz-filtre {
     background: #ffffff !important;
     border-color: rgba(184, 137, 45, 0.30) !important;
     color: #1c1917 !important;
   }
-  .oz-ust-bar input::placeholder {
+  html[data-oz-tema="acik"] .oz-ust-bar input::placeholder {
     color: #78716c !important;
   }
-  .oz-dd-tetik:hover,
-  .oz-dd.acik .oz-dd-tetik,
-  .oz-ust-bar > button:hover,
-  .oz-yildiz-filtre:hover {
+  html[data-oz-tema="acik"] .oz-dd-tetik:hover,
+  html[data-oz-tema="acik"] .oz-dd.acik .oz-dd-tetik,
+  html[data-oz-tema="acik"] .oz-ust-bar > button:hover,
+  html[data-oz-tema="acik"] .oz-yildiz-filtre:hover {
     background: #fcf8ee !important;
     border-color: #b8892d !important;
   }
-  .oz-dd-panel {
+  html[data-oz-tema="acik"] .oz-dd-panel {
     background: rgba(255, 255, 255, 0.97) !important;
     border-color: rgba(184, 137, 45, 0.34) !important;
     box-shadow: 0 20px 44px rgba(28, 25, 23, 0.14) !important;
   }
-  .oz-dd-oge {
+  html[data-oz-tema="acik"] .oz-dd-oge {
     color: #292524 !important;
   }
-  .oz-dd-panel.izgara-saat .oz-dd-oge,
-  .oz-dd-panel.izgara-sira .oz-dd-oge {
+  html[data-oz-tema="acik"] .oz-dd-panel.izgara-saat .oz-dd-oge,
+  html[data-oz-tema="acik"] .oz-dd-panel.izgara-sira .oz-dd-oge {
     background: #faf7f0 !important;
     border-color: rgba(184, 137, 45, 0.22) !important;
   }
-  .oz-dd-oge:hover {
+  html[data-oz-tema="acik"] .oz-dd-oge:hover {
     background: rgba(212, 175, 55, 0.14) !important;
     color: #1c1917 !important;
   }
-  .oz-dd-oge.secili,
-  .oz-yildiz-filtre.aktif,
-  .oz-yildiz-btn.aktif {
+  html[data-oz-tema="acik"] .oz-dd-oge.secili,
+  html[data-oz-tema="acik"] .oz-yildiz-filtre.aktif,
+  html[data-oz-tema="acik"] .oz-yildiz-btn.aktif {
     background: rgba(212, 175, 55, 0.20) !important;
     border-color: #b8892d !important;
     color: #78550d !important;
   }
-  .oz-yildiz-btn {
+  html[data-oz-tema="acik"] .oz-yildiz-btn {
     background: #faf7f0 !important;
     border-color: rgba(184, 137, 45, 0.30) !important;
     color: #a8a29e !important;
   }
-  thead th {
+  html[data-oz-tema="acik"] thead th {
     color: #8a6419 !important;
     border-bottom: 1px solid rgba(184, 137, 45, 0.24) !important;
   }
-  tbody td {
+  html[data-oz-tema="acik"] tbody td {
     color: #1c1917 !important;
   }
-  tbody tr {
+  html[data-oz-tema="acik"] tbody tr {
     border-bottom-color: rgba(184, 137, 45, 0.14) !important;
   }
-  tbody tr:hover {
+  html[data-oz-tema="acik"] tbody tr:hover {
     background: rgba(212, 175, 55, 0.08) !important;
   }
-  #oz-canli-kutu {
+  html[data-oz-tema="acik"] #oz-canli-kutu {
     background: rgba(255, 251, 240, 0.94) !important;
     border-color: rgba(184, 137, 45, 0.45) !important;
     box-shadow: 0 14px 32px rgba(166, 124, 38, 0.12) !important;
   }
-  .oz-canli-baslik {
+  html[data-oz-tema="acik"] .oz-canli-baslik {
     color: #8a6419 !important;
   }
-  .oz-canli-nokta {
+  html[data-oz-tema="acik"] .oz-canli-nokta {
     background: #c59b27 !important;
   }
-  .oz-canli-kart {
+  html[data-oz-tema="acik"] .oz-canli-kart {
     background: #ffffff !important;
     border-color: rgba(184, 137, 45, 0.24) !important;
     color: #1c1917 !important;
   }
-  .oz-canli-meta {
+  html[data-oz-tema="acik"] .oz-canli-meta {
     background: rgba(212, 175, 55, 0.18) !important;
     color: #78550d !important;
   }
+
+  .oz-tema-anahtar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 12px 8px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.07);
+    color: #f5f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple Color Emoji", "SF Pro Text", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    vertical-align: top;
+    cursor: pointer;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .oz-tema-anahtar:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.13);
+  }
+  html[data-oz-tema="acik"] .oz-tema-anahtar {
+    border-color: rgba(184, 137, 45, 0.42);
+    background: rgba(255, 255, 255, 0.90);
+    color: #1c1917;
+    box-shadow: 0 6px 18px rgba(166, 124, 38, 0.12);
+  }
+  .oz-tema-emoji {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+    font-size: 15px;
+    line-height: 1;
+  }
 </style>
+<script id="oz-tema-secici-script">
+  (function () {
+    var ANAHTAR = "ozsports_tema";
+    var kayitli = "acik";
+    try {
+      var okunan = localStorage.getItem(ANAHTAR);
+      if (okunan === "koyu" || okunan === "acik") kayitli = okunan;
+    } catch (e) {}
+    document.documentElement.setAttribute("data-oz-tema", kayitli);
+
+    window.addEventListener("DOMContentLoaded", function () {
+      var header = document.querySelector("header");
+      if (!header || document.getElementById("oz-tema-anahtar-btn")) return;
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "oz-tema-anahtar-btn";
+      btn.className = "oz-tema-anahtar";
+
+      function guncelle() {
+        var acikMi = document.documentElement.getAttribute("data-oz-tema") === "acik";
+        btn.innerHTML =
+          '<span class="oz-tema-emoji">' +
+          (acikMi ? "☀️" : "🌙") +
+          "</span><span>" +
+          (acikMi ? "Aydınlık" : "Karanlık") +
+          "</span>";
+        btn.setAttribute(
+          "aria-label",
+          acikMi ? "Karanlık temaya geç" : "Aydınlık temaya geç"
+        );
+      }
+
+      btn.addEventListener("click", function () {
+        var mevcut = document.documentElement.getAttribute("data-oz-tema");
+        var yeni = mevcut === "acik" ? "koyu" : "acik";
+        document.documentElement.setAttribute("data-oz-tema", yeni);
+        try {
+          localStorage.setItem(ANAHTAR, yeni);
+        } catch (e) {}
+        guncelle();
+      });
+
+      var marka = header.querySelector(".oz-marka");
+      if (marka && marka.nextSibling) {
+        header.insertBefore(btn, marka.nextSibling);
+      } else {
+        header.appendChild(btn);
+      }
+      guncelle();
+    });
+  })();
+</script>
  </body>
 </html>
