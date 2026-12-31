@@ -675,5 +675,172 @@ setInterval(() => { if (!document.hidden) check(false); }, 5 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - st.checked > 5 * 60 * 1000) check(false); });
 })();
 </script>
+  <style id="oz-yildiz-stil">
+  .oz-yildiz-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 6px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    vertical-align: middle;
+    transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .oz-yildiz-btn:hover {
+    background: rgba(255, 214, 10, 0.14);
+    border-color: rgba(255, 214, 10, 0.45);
+    color: #ffd60a;
+    transform: scale(1.06);
+  }
+  .oz-yildiz-btn.aktif {
+    background: rgba(255, 214, 10, 0.18);
+    border-color: rgba(255, 214, 10, 0.65);
+    color: #ffd60a;
+  }
+  .oz-yildiz-filtre {
+    flex: 0 0 auto !important;
+    height: 38px !important;
+    padding: 0 12px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
+    background: rgba(255, 255, 255, 0.055) !important;
+    color: #f5f5f7 !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .oz-yildiz-filtre.aktif {
+    background: rgba(255, 214, 10, 0.18) !important;
+    border-color: rgba(255, 214, 10, 0.65) !important;
+    color: #ffd60a !important;
+  }
+  tr.oz-yildiz-gizli {
+    display: none !important;
+  }
+</style>
+<script id="oz-yildiz-script">
+  window.addEventListener("DOMContentLoaded", function () {
+    var ANAHTAR = "ozsports_yildizli_takimlar";
+    var sadeceYildizli = false;
+    var isleniyor = false;
+
+    function kayitlariOku() {
+      try {
+        var ham = JSON.parse(localStorage.getItem(ANAHTAR) || "[]");
+        return Array.isArray(ham) ? ham : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function kayitlariYaz(liste) {
+      localStorage.setItem(ANAHTAR, JSON.stringify(liste));
+    }
+
+    function takimlariAyir(metin) {
+      var temiz = (metin || "").replace(/[★☆]/g, "").trim();
+      return temiz
+        .split(/\s+-\s+/)
+        .map(function (t) {
+          return t.trim();
+        })
+        .filter(Boolean);
+    }
+
+    function filtreButonunuGuncelle() {
+      var btn = document.getElementById("oz-yildiz-filtre-btn");
+      if (!btn) return;
+      var adet = kayitlariOku().length;
+      btn.textContent = (sadeceYildizli ? "★" : "☆") + " Yıldızlılar (" + adet + ")";
+      btn.classList.toggle("aktif", sadeceYildizli);
+    }
+
+    function tabloSatirlariniIsle() {
+      if (isleniyor) return;
+      isleniyor = true;
+      var takip = kayitlariOku();
+
+      document.querySelectorAll("tbody tr").forEach(function (tr) {
+        var hucre = tr.querySelectorAll("td")[1];
+        if (!hucre) return;
+
+        var mevcutBtn = hucre.querySelector(".oz-yildiz-btn");
+        if (!mevcutBtn) {
+          mevcutBtn = document.createElement("button");
+          mevcutBtn.type = "button";
+          mevcutBtn.className = "oz-yildiz-btn";
+          mevcutBtn.title = "Bu maçtaki takımları takip et / çıkar";
+          mevcutBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var guncel = kayitlariOku();
+            var takimlar = takimlariAyir(hucre.textContent);
+            var hepsiVar = takimlar.length > 0 && takimlar.every(function (t) {
+              return guncel.indexOf(t) !== -1;
+            });
+
+            if (hepsiVar) {
+              guncel = guncel.filter(function (t) {
+                return takimlar.indexOf(t) === -1;
+              });
+            } else {
+              takimlar.forEach(function (t) {
+                if (guncel.indexOf(t) === -1) guncel.push(t);
+              });
+            }
+
+            kayitlariYaz(guncel);
+            tabloSatirlariniIsle();
+          });
+          hucre.insertBefore(mevcutBtn, hucre.firstChild);
+        }
+
+        var satirTakimlari = takimlariAyir(hucre.textContent);
+        var eslesti = satirTakimlari.some(function (t) {
+          return takip.indexOf(t) !== -1;
+        });
+
+        mevcutBtn.textContent = eslesti ? "★" : "☆";
+        mevcutBtn.classList.toggle("aktif", eslesti);
+        tr.classList.toggle("oz-yildiz-gizli", sadeceYildizli && !eslesti);
+      });
+
+      filtreButonunuGuncelle();
+      isleniyor = false;
+    }
+
+    setTimeout(function () {
+      var bar = document.querySelector(".oz-ust-bar");
+      if (bar && !document.getElementById("oz-yildiz-filtre-btn")) {
+        var filtreBtn = document.createElement("button");
+        filtreBtn.type = "button";
+        filtreBtn.id = "oz-yildiz-filtre-btn";
+        filtreBtn.className = "oz-yildiz-filtre";
+        filtreBtn.addEventListener("click", function () {
+          sadeceYildizli = !sadeceYildizli;
+          tabloSatirlariniIsle();
+        });
+        bar.appendChild(filtreBtn);
+      }
+
+      tabloSatirlariniIsle();
+
+      var tbody = document.querySelector("tbody");
+      if (tbody) {
+        var gozlemci = new MutationObserver(tabloSatirlariniIsle);
+        gozlemci.observe(tbody, { childList: true });
+      }
+    }, 180);
+  });
+</script>
  </body>
 </html>
