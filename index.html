@@ -842,5 +842,192 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && Da
     }, 180);
   });
 </script>
+  <style id="oz-canli-stil">
+  #oz-canli-kutu {
+    display: none;
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(255, 55, 95, 0.10);
+    border: 1px solid rgba(255, 55, 95, 0.36);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  #oz-canli-kutu.var {
+    display: block;
+  }
+  .oz-canli-baslik {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #ff6b8b;
+  }
+  .oz-canli-nokta {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #ff375f;
+    box-shadow: 0 0 0 0 rgba(255, 55, 95, 0.75);
+    animation: ozNabiz 1.6s infinite;
+  }
+  @keyframes ozNabiz {
+    0% { box-shadow: 0 0 0 0 rgba(255, 55, 95, 0.75); }
+    70% { box-shadow: 0 0 0 8px rgba(255, 55, 95, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 55, 95, 0); }
+  }
+  .oz-canli-liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 8px;
+  }
+  .oz-canli-kart {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: rgba(12, 14, 20, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: #f5f5f7;
+    font-size: 13px;
+  }
+  .oz-canli-mac {
+    font-weight: 600;
+  }
+  .oz-canli-meta {
+    flex: 0 0 auto;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 55, 95, 0.18);
+    color: #ffd1dc;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>
+<script id="oz-canli-script">
+  window.addEventListener("DOMContentLoaded", function () {
+    var AYLAR = {
+      Oca: 0, Ocak: 0,
+      Sub: 1, "Şub": 1, Subat: 1, "Şubat": 1,
+      Mar: 2, Mart: 2,
+      Nis: 3, Nisan: 3,
+      May: 4, "Mayıs": 4, Mayis: 4,
+      Haz: 5, Haziran: 5,
+      Tem: 6, Temmuz: 6,
+      Agu: 7, "Ağu": 7, Agustos: 7, "Ağustos": 7,
+      Eyl: 8, "Eylül": 8, Eylul: 8,
+      Eki: 9, Ekim: 9,
+      Kas: 10, "Kasım": 10, Kasim: 10,
+      Ara: 11, "Aralık": 11, Aralik: 11
+    };
+
+    function istanbulSimdiMs() {
+      var parcalar = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Istanbul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).formatToParts(new Date());
+      var v = {};
+      parcalar.forEach(function (p) {
+        v[p.type] = Number(p.value);
+      });
+      return Date.UTC(v.year, v.month - 1, v.day, v.hour === 24 ? 0 : v.hour, v.minute);
+    }
+
+    function macBaslangicMs(sezon, gunMetni, saatMetni) {
+      var g = (gunMetni || "").trim().match(/^(\d{1,2})\s+([^\s]+)/);
+      var s = (saatMetni || "").trim().match(/^(\d{1,2}):(\d{2})/);
+      var yilEs = (sezon || "").match(/(\d{4})\s*\/\s*(\d{4})/);
+      if (!g || !s || !yilEs) return null;
+
+      var ay = AYLAR[g[2]];
+      if (typeof ay !== "number") return null;
+
+      var basYil = Number(yilEs[1]);
+      var bitYil = Number(yilEs[2]);
+      var yil = ay >= 6 ? basYil : bitYil;
+      return Date.UTC(yil, ay, Number(g[1]), Number(s[1]), Number(s[2]));
+    }
+
+    function kutuyuHazirla() {
+      var kutu = document.getElementById("oz-canli-kutu");
+      if (kutu) return kutu;
+      var card = document.querySelector(".card");
+      if (!card || !card.parentNode) return null;
+      kutu = document.createElement("section");
+      kutu.id = "oz-canli-kutu";
+      card.parentNode.insertBefore(kutu, card);
+      return kutu;
+    }
+
+    function canlilariKontrolEt() {
+      fetch("data/programlar.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (veri) {
+          var kutu = kutuyuHazirla();
+          if (!kutu || !veri || !Array.isArray(veri.programlar)) return;
+
+          var simdi = istanbulSimdiMs();
+          var canlilar = [];
+
+          veri.programlar.forEach(function (prog) {
+            if (!Array.isArray(prog.maclar)) return;
+            prog.maclar.forEach(function (m) {
+              if (m.sonuc && m.sonuc !== "-") return;
+              var bas = macBaslangicMs(prog.sezon, m.gun, m.saat);
+              if (!bas) return;
+              var farkDk = Math.floor((simdi - bas) / 60000);
+              if (farkDk >= 0 && farkDk <= 115) {
+                canlilar.push({ mac: m.mac, skor: m.skor, farkDk: farkDk, saat: m.saat });
+              }
+            });
+          });
+
+          if (canlilar.length === 0) {
+            kutu.classList.remove("var");
+            kutu.innerHTML = "";
+            return;
+          }
+
+          var html =
+            '<div class="oz-canli-baslik"><span class="oz-canli-nokta"></span><span>Şu An Oynanan Maçlar (' +
+            canlilar.length +
+            ')</span></div><div class="oz-canli-liste">';
+
+          canlilar.forEach(function (c) {
+            var etiket = c.skor && c.skor !== "-" ? c.skor : c.saat + " · ~" + c.farkDk + ". dk";
+            html +=
+              '<div class="oz-canli-kart"><span class="oz-canli-mac">' +
+              c.mac +
+              '</span><span class="oz-canli-meta">' +
+              etiket +
+              "</span></div>";
+          });
+
+          html += "</div>";
+          kutu.innerHTML = html;
+          kutu.classList.add("var");
+        })
+        .catch(function () {});
+    }
+
+    canlilariKontrolEt();
+    setInterval(canlilariKontrolEt, 60000);
+  });
+</script>
  </body>
 </html>
