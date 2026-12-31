@@ -7,6 +7,7 @@ import requests
 from bs4 import BeautifulSoup
 
 DOSYA = "data/programlar.json"
+TUM_SEZONLAR = ["2026/2027", "2025/2026", "2024/2025", "2023/2024", "2022/2023"]
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 os.makedirs("data", exist_ok=True)
@@ -74,16 +75,23 @@ def hafta_cek(sezon: str, hafta: int):
     }
 
 
-for sezon in aktif_sezonlar():
+aktif = aktif_sezonlar()
+taranacak_sezonlar = list(dict.fromkeys(aktif + TUM_SEZONLAR))
+
+for sezon in taranacak_sezonlar:
     mevcut_haftalar = [h for (s, h) in harita if s == sezon]
-    if mevcut_haftalar:
-        en_buyuk = max(mevcut_haftalar)
+    if sezon in aktif:
+        en_buyuk = max(mevcut_haftalar, default=0)
         acik_haftalar = [
             h for (s, h), p in harita.items() if s == sezon and p.get("durum") == "Oyunda"
         ]
-        hedefler = sorted(set(acik_haftalar + list(range(max(1, en_buyuk - 1), en_buyuk + 4))))
+        eksikler = [h for h in range(1, max(1, en_buyuk)) if h not in mevcut_haftalar]
+        hedefler = sorted(
+            set(eksikler + acik_haftalar + list(range(max(1, en_buyuk - 1), en_buyuk + 4)))
+        )
     else:
-        hedefler = [1, 2, 3]
+        ust_sinir = max(mevcut_haftalar, default=53)
+        hedefler = [h for h in range(1, ust_sinir + 1) if h not in mevcut_haftalar]
 
     for hafta in hedefler:
         try:
@@ -93,7 +101,7 @@ for sezon in aktif_sezonlar():
                 print(f"Güncellendi: {sezon} - {hafta}. hafta ({kayit['durum']})")
         except Exception as hata:
             print(f"Atlandı ({sezon} {hafta}): {hata}")
-        time.sleep(0.4)
+        time.sleep(0.6)
 
 programlar = sorted(harita.values(), key=lambda x: (x["sezon"], int(x["hafta"])), reverse=True)
 with open(DOSYA, "w", encoding="utf-8") as f:
