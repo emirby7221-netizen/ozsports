@@ -168,33 +168,138 @@ th.c-skor,th.c-gun,th.c-saat{font-family:var(--ui);font-weight:700;font-size:11.
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
     backdrop-filter: blur(22px) saturate(140%) !important;
     -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
-    overflow: hidden;
+    overflow: visible !important;
   }
   .sade-filtre-cubugu {
     display: flex !important;
-    flex-wrap: wrap !important;
+    flex-wrap: nowrap !important;
     align-items: center !important;
     gap: 8px !important;
   }
-  .sade-filtre-cubugu > select,
+  @media (max-width: 960px) {
+    .sade-filtre-cubugu {
+      flex-wrap: wrap !important;
+    }
+  }
+  .oz-select-gizli {
+    display: none !important;
+  }
+  .oz-dd {
+    position: relative;
+    flex: 0 0 auto;
+  }
+  .oz-dd-tetik {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: #f5f5f7;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+  .oz-dd-tetik:hover,
+  .oz-dd.acik .oz-dd-tetik {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+  .oz-dd-ok {
+    font-size: 10px;
+    opacity: 0.65;
+    transition: transform 0.16s ease;
+  }
+  .oz-dd.acik .oz-dd-ok {
+    transform: rotate(180deg);
+  }
+  .oz-dd-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 999;
+    min-width: 210px;
+    max-height: 290px;
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: 16px;
+    background: rgba(18, 20, 28, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+  }
+  .oz-dd.acik .oz-dd-panel {
+    display: block;
+  }
+  .oz-dd-panel.izgara-saat {
+    min-width: 256px;
+    display: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .oz-dd.acik .oz-dd-panel.izgara-saat {
+    display: grid;
+  }
+  .oz-dd-panel.izgara-sira {
+    min-width: 248px;
+    display: none;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .oz-dd.acik .oz-dd-panel.izgara-sira {
+    display: grid;
+  }
+  .oz-dd-tam {
+    grid-column: 1 / -1;
+  }
+  .oz-dd-oge {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #e5e7eb;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .oz-dd-panel.izgara-saat .oz-dd-oge,
+  .oz-dd-panel.izgara-sira .oz-dd-oge {
+    justify-content: center;
+    text-align: center;
+    padding: 8px 4px;
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+  .oz-dd-oge:hover {
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+  }
+  .oz-dd-oge.secili {
+    background: rgba(255, 55, 95, 0.18) !important;
+    border-color: rgba(255, 55, 95, 0.55) !important;
+    color: #ffffff !important;
+  }
   .sade-filtre-cubugu input,
-  .sade-filtre-cubugu button {
+  .sade-filtre-cubugu > button {
     background: rgba(255, 255, 255, 0.055) !important;
-    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
     border-radius: 12px !important;
     color: #f5f5f7 !important;
-    transition: background 0.18s ease, border-color 0.18s ease;
-  }
-  .sade-filtre-cubugu > select:hover,
-  .sade-filtre-cubugu input:hover,
-  .sade-filtre-cubugu button:hover {
-    background: rgba(255, 255, 255, 0.095) !important;
-    border-color: rgba(255, 255, 255, 0.18) !important;
-  }
-  .sade-filtre-cubugu > select {
-    width: auto !important;
-    min-width: 135px !important;
-    flex: 0 0 auto !important;
+    height: 38px;
   }
   tbody tr {
     border-bottom-color: rgba(255, 255, 255, 0.06) !important;
@@ -230,6 +335,97 @@ th.c-skor,th.c-gun,th.c-saat{font-family:var(--ui);font-weight:700;font-size:11.
     filtreCubugu.classList.add("sade-filtre-cubugu");
     filtreCubugu.insertBefore(haftaSelect, filtreCubugu.firstChild);
     filtreCubugu.insertBefore(sezonSelect, filtreCubugu.firstChild);
+
+    const ozelMenuler = [];
+
+    function ozelMenuKur(selectEl, tip) {
+      if (!selectEl || selectEl.dataset.ozKuruldu) return;
+      selectEl.dataset.ozKuruldu = "1";
+      selectEl.classList.add("oz-select-gizli");
+
+      const sarici = document.createElement("div");
+      sarici.className = "oz-dd";
+
+      const tetik = document.createElement("button");
+      tetik.type = "button";
+      tetik.className = "oz-dd-tetik";
+
+      const panel = document.createElement("div");
+      panel.className = "oz-dd-panel";
+      if (tip === "saat") panel.classList.add("izgara-saat");
+      if (tip === "sira") panel.classList.add("izgara-sira");
+
+      sarici.appendChild(tetik);
+      sarici.appendChild(panel);
+      selectEl.parentNode.insertBefore(sarici, selectEl.nextSibling);
+
+      function yenile() {
+        const seciliOpt = selectEl.options[selectEl.selectedIndex];
+        const etiket = seciliOpt ? seciliOpt.textContent.trim() : "";
+        tetik.innerHTML = `<span>${etiket}</span><span class="oz-dd-ok">▾</span>`;
+        panel.innerHTML = "";
+
+        Array.from(selectEl.options).forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "oz-dd-oge";
+          const yazi = opt.textContent.trim();
+          const tumMu = idx === 0 && (tip === "saat" || tip === "sira");
+          if (tumMu) btn.classList.add("oz-dd-tam");
+          if (opt.value === selectEl.value) btn.classList.add("secili");
+
+          if (tip === "sira" && !tumMu) {
+            const rakam = yazi.match(/\d+/);
+            btn.textContent = rakam ? rakam[0] : yazi;
+            btn.title = yazi;
+          } else if (tip === "sezon") {
+            btn.innerHTML = `<span>📅 ${yazi}</span><span>${opt.value === selectEl.value ? "●" : ""}</span>`;
+          } else if (tip === "hafta") {
+            btn.innerHTML = `<span>${yazi}</span><span>${opt.value === selectEl.value ? "●" : ""}</span>`;
+          } else {
+            btn.textContent = yazi;
+          }
+
+          btn.addEventListener("click", () => {
+            selectEl.value = opt.value;
+            selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+            sarici.classList.remove("acik");
+            setTimeout(() => ozelMenuler.forEach((fn) => fn()), 40);
+          });
+          panel.appendChild(btn);
+        });
+      }
+
+      tetik.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const acikMi = sarici.classList.contains("acik");
+        document.querySelectorAll(".oz-dd.acik").forEach((d) => d.classList.remove("acik"));
+        if (!acikMi) {
+          yenile();
+          sarici.classList.add("acik");
+        }
+      });
+
+      const gozlemci = new MutationObserver(yenile);
+      gozlemci.observe(selectEl, { childList: true, subtree: true, attributes: true });
+      ozelMenuler.push(yenile);
+      yenile();
+    }
+
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".oz-dd.acik").forEach((d) => d.classList.remove("acik"));
+    });
+
+    setTimeout(() => {
+      const selectler = Array.from(filtreCubugu.querySelectorAll("select"));
+      selectler.forEach((sel) => {
+        if (sel.id === "season") ozelMenuKur(sel, "sezon");
+        else if (sel.id === "week") ozelMenuKur(sel, "hafta");
+        else if (Array.from(sel.options).some((o) => o.textContent.includes("Saat")))
+          ozelMenuKur(sel, "saat");
+        else ozelMenuKur(sel, "sira");
+      });
+    }, 120);
   });
 </script>
 
