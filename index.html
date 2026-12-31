@@ -337,69 +337,75 @@ th.c-skor,th.c-gun,th.c-saat{font-family:var(--ui);font-weight:700;font-size:11.
   }
 </style>
 <script>
-  window.addEventListener("DOMContentLoaded", () => {
-    const header = document.querySelector("header");
+  window.addEventListener("DOMContentLoaded", function () {
+    var header = document.querySelector("header");
     if (header && !document.querySelector(".oz-marka")) {
-      const marka = document.createElement("div");
+      var marka = document.createElement("div");
       marka.className = "oz-marka";
       marka.innerHTML = '<span class="oz-marka-nokta"></span><span>OzSports</span>';
       header.insertBefore(marka, header.firstChild);
     }
 
-    if (!document.title.startsWith("OzSports")) {
-      document.title = `OzSports — ${document.title}`;
+    if (document.title.indexOf("OzSports") !== 0) {
+      document.title = "OzSports - " + document.title;
     }
 
-    const card = document.querySelector(".card");
-    const sezonSelect = document.getElementById("season");
-    const haftaSelect = document.getElementById("week");
-    const aramaInput = document.querySelector('input[placeholder*="Takım"]');
+    var card = document.querySelector(".card");
+    var sezonSelect = document.getElementById("season");
+    var haftaSelect = document.getElementById("week");
+    var aramaInput = document.querySelector('input[placeholder*="Takım"]');
     if (!card || !sezonSelect || !haftaSelect || !aramaInput) return;
 
-    const digerSelectler = Array.from(card.querySelectorAll("select")).filter(
-      (s) => s !== sezonSelect && s !== haftaSelect
-    );
-    const saatSelect = digerSelectler.find((s) =>
-      Array.from(s.options).some((o) => o.textContent.includes("Saat"))
-    );
-    const siraSelect = digerSelectler.find((s) => s !== saatSelect);
-    const temizleBtn = Array.from(card.querySelectorAll("button")).find((b) =>
-      b.textContent.includes("Temizle")
-    );
-    const aramaKutusu =
+    var digerSelectler = Array.from(card.querySelectorAll("select")).filter(function (s) {
+      return s !== sezonSelect && s !== haftaSelect;
+    });
+    var saatSelect = digerSelectler.find(function (s) {
+      return Array.from(s.options).some(function (o) {
+        return o.textContent.indexOf("Saat") !== -1;
+      });
+    });
+    var siraSelect = digerSelectler.find(function (s) {
+      return s !== saatSelect;
+    });
+    var temizleBtn = Array.from(card.querySelectorAll("button")).find(function (b) {
+      return b.textContent.indexOf("Temizle") !== -1;
+    });
+    var aramaKutusu =
       aramaInput.parentElement && aramaInput.parentElement !== card
         ? aramaInput.parentElement
         : aramaInput;
     aramaKutusu.style.flex = "1 1 180px";
 
-    const eskiBar = aramaKutusu.parentElement;
-    const bar = document.createElement("div");
+    var eskiBar = aramaKutusu.parentElement;
+    var bar = document.createElement("div");
     bar.className = "oz-ust-bar";
     card.insertBefore(bar, card.firstChild);
 
     [sezonSelect, haftaSelect, aramaKutusu, saatSelect, siraSelect, temizleBtn]
       .filter(Boolean)
-      .forEach((el) => bar.appendChild(el));
+      .forEach(function (el) {
+        bar.appendChild(el);
+      });
 
     if (eskiBar && eskiBar !== card && eskiBar !== bar && eskiBar.textContent.trim() === "") {
       eskiBar.style.display = "none";
     }
 
-    const ozelMenuler = [];
+    var ozelMenuler = [];
 
     function ozelMenuKur(selectEl, tip) {
       if (!selectEl || selectEl.dataset.ozKuruldu) return;
       selectEl.dataset.ozKuruldu = "1";
       selectEl.classList.add("oz-select-gizli");
 
-      const sarici = document.createElement("div");
+      var sarici = document.createElement("div");
       sarici.className = "oz-dd";
 
-      const tetik = document.createElement("button");
+      var tetik = document.createElement("button");
       tetik.type = "button";
       tetik.className = "oz-dd-tetik";
 
-      const panel = document.createElement("div");
+      var panel = document.createElement("div");
       panel.className = "oz-dd-panel";
       if (tip === "saat") panel.classList.add("izgara-saat");
       if (tip === "sira") panel.classList.add("izgara-sira");
@@ -409,58 +415,65 @@ th.c-skor,th.c-gun,th.c-saat{font-family:var(--ui);font-weight:700;font-size:11.
       selectEl.parentNode.insertBefore(sarici, selectEl.nextSibling);
 
       function yenile() {
-        const seciliOpt = selectEl.options[selectEl.selectedIndex];
-        const etiket = seciliOpt ? seciliOpt.textContent.trim() : "";
-        tetik.innerHTML = `<span>${etiket}</span><span class="oz-dd-ok">▾</span>`;
+        var seciliOpt = selectEl.options[selectEl.selectedIndex];
+        var etiket = seciliOpt ? seciliOpt.textContent.trim() : "";
+        tetik.innerHTML = "<span>" + etiket + '</span><span class="oz-dd-ok">v</span>';
         panel.innerHTML = "";
 
-        Array.from(selectEl.options).forEach((opt, idx) => {
-          const btn = document.createElement("button");
+        Array.from(selectEl.options).forEach(function (opt, idx) {
+          var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "oz-dd-oge";
-          const yazi = opt.textContent.trim();
-          const tumMu = idx === 0 && (tip === "saat" || tip === "sira");
+          var yazi = opt.textContent.trim();
+          var tumMu = idx === 0 && (tip === "saat" || tip === "sira");
           if (tumMu) btn.classList.add("oz-dd-tam");
           if (opt.value === selectEl.value) btn.classList.add("secili");
 
           if (tip === "sira" && !tumMu) {
-            const rakam = yazi.match(/\d+/);
+            var rakam = yazi.match(/\d+/);
             btn.textContent = rakam ? rakam[0] : yazi;
             btn.title = yazi;
-          } else if (tip === "sezon") {
-            btn.innerHTML = `<span>📅 ${yazi}</span><span>${opt.value === selectEl.value ? "●" : ""}</span>`;
-} else if (tip === "hafta") {
-btn.innerHTML = <span>${yazi}</span><span>${opt.value === selectEl.value ? "●" : ""}</span>;
+} else if (tip === "sezon" || tip === "hafta") {
+var isaret = opt.value === selectEl.value ? "*" : "";
+btn.innerHTML = "" + yazi + "" + isaret + "";
 } else {
 btn.textContent = yazi;
 }
-btn.addEventListener("click", () => {
+btn.addEventListener("click", function () {
 selectEl.value = opt.value;
 selectEl.dispatchEvent(new Event("change", { bubbles: true }));
 sarici.classList.remove("acik");
-setTimeout(() => ozelMenuler.forEach((fn) => fn()), 40);
+setTimeout(function () {
+ozelMenuler.forEach(function (fn) {
+fn();
+});
+}, 40);
 });
 panel.appendChild(btn);
 });
 }
-tetik.addEventListener("click", (e) => {
+tetik.addEventListener("click", function (e) {
 e.stopPropagation();
-const acikMi = sarici.classList.contains("acik");
-document.querySelectorAll(".oz-dd.acik").forEach((d) => d.classList.remove("acik"));
+var acikMi = sarici.classList.contains("acik");
+document.querySelectorAll(".oz-dd.acik").forEach(function (d) {
+d.classList.remove("acik");
+});
 if (!acikMi) {
 yenile();
 sarici.classList.add("acik");
 }
 });
-const gozlemci = new MutationObserver(yenile);
+var gozlemci = new MutationObserver(yenile);
 gozlemci.observe(selectEl, { childList: true, subtree: true, attributes: true });
 ozelMenuler.push(yenile);
 yenile();
 }
-document.addEventListener("click", () => {
-document.querySelectorAll(".oz-dd.acik").forEach((d) => d.classList.remove("acik"));
+document.addEventListener("click", function () {
+document.querySelectorAll(".oz-dd.acik").forEach(function (d) {
+d.classList.remove("acik");
 });
-setTimeout(() => {
+});
+setTimeout(function () {
 ozelMenuKur(sezonSelect, "sezon");
 ozelMenuKur(haftaSelect, "hafta");
 ozelMenuKur(saatSelect, "saat");
