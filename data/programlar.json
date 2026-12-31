@@ -1,20 +1,5 @@
 {
   "programlar": [
-        {
-      "sezon": "2022/2023",
-      "hafta": 25,
-      "durum": "Sonuçlandı",
-      "kapanis": "20 Ocak Cuma 19:55",
-      "maclar": [
-        { "sira": 1, "mac": "RB Leipzig - Bayern Münih", "gun": "20 Oca Cum", "saat": "22:30", "skor": "1-1", "sonuc": "0" },
-        { "sira": 2, "mac": "Vfl Wolfsburg - Freiburg", "gun": "21 Oca Cmt", "saat": "17:30", "skor": "6-0", "sonuc": "1" },
-        { "sira": 3, "mac": "Feyenoord - Ajax", "gun": "22 Oca Paz", "saat": "16:30", "skor": "1-1", "sonuc": "0" },
-        { "sira": 4, "mac": "Liverpool - Chelsea", "gun": "21 Oca Cmt", "saat": "15:30", "skor": "0-0", "sonuc": "0" },
-        { "sira": 5, "mac": "Arsenal - Manchester United", "gun": "22 Oca Paz", "saat": "19:30", "skor": "3-2", "sonuc": "1" },
-        { "sira": 6, "mac": "Juventus - Atalanta", "gun": "22 Oca Paz", "saat": "22:45", "skor": "3-3", "sonuc": "0" }
-      ]
-    },
-
     {
       "sezon": "2026/2027",
       "hafta": 26,
@@ -27083,6 +27068,62 @@
           "gun": "29 Oca Paz",
           "saat": "23:00",
           "skor": "0 - 0",
+          "sonuc": "0"
+        }
+      ]
+    },
+    {
+      "sezon": "2022/2023",
+      "hafta": 25,
+      "durum": "Sonuçlandı",
+      "kapanis": "20 Ocak Cuma 19:55",
+      "maclar": [
+        {
+          "sira": 1,
+          "mac": "RB Leipzig - Bayern Münih",
+          "gun": "20 Oca Cum",
+          "saat": "22:30",
+          "skor": "1-1",
+          "sonuc": "0"
+        },
+        {
+          "sira": 2,
+          "mac": "Vfl Wolfsburg - Freiburg",
+          "gun": "21 Oca Cmt",
+          "saat": "17:30",
+          "skor": "6-0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 3,
+          "mac": "Feyenoord - Ajax",
+          "gun": "22 Oca Paz",
+          "saat": "16:30",
+          "skor": "1-1",
+          "sonuc": "0"
+        },
+        {
+          "sira": 4,
+          "mac": "Liverpool - Chelsea",
+          "gun": "21 Oca Cmt",
+          "saat": "15:30",
+          "skor": "0-0",
+          "sonuc": "0"
+        },
+        {
+          "sira": 5,
+          "mac": "Arsenal - Manchester United",
+          "gun": "22 Oca Paz",
+          "saat": "19:30",
+          "skor": "3-2",
+          "sonuc": "1"
+        },
+        {
+          "sira": 6,
+          "mac": "Juventus - Atalanta",
+          "gun": "22 Oca Paz",
+          "saat": "22:45",
+          "skor": "3-3",
           "sonuc": "0"
         }
       ]
