@@ -501,7 +501,7 @@ const saat = el("saatFilter").value;
         .filter((m) => (qSira ? m.sira === qSira : (sira === "all" || String(m.sira) === sira)))
         .filter((m) => (qSaat ? m.saat === qSaat : (saat === "all" || m.saat === saat)))
         .filter((m) => !qTakim || trNorm(m.ev + " " + m.deplasman).includes(qTakim))
-        .sort((a, b) => (Number(b.program) || 0) - (Number(a.program) || 0) || a.sira - b.sira || b.iso.localeCompare(a.iso));
+        .sort((a, b) => (b.iso || "").localeCompare(a.iso || "") || a.sira - b.sira);
 el("countText").textContent = sonuc.length + " maç bulundu (tüm programlar otomatik tarandı)";
 const tbody = el("tbody");
 tbody.innerHTML = "";
