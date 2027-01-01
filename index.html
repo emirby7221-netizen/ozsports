@@ -206,6 +206,9 @@
     ];
 
     const trNorm = (s) => String(s || "").toLocaleLowerCase("tr-TR").trim();
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const el = (id) => document.getElementById(id);
+    let tumMaclar = new Array();
 
     function tarihParcala(raw, sezonHint) {
       const str = String(raw || "").trim();
@@ -219,40 +222,45 @@
         const ay = AY_KISA[trNorm(tr[2]).slice(0, 3)] || 1;
         const yilMatch = String(sezonHint || "").match(/\d{4}/);
         const yil = yilMatch ? Number(yilMatch[0]) : new Date().getFullYear();
-        const pad = (n) => String(n).padStart(2, "0");
-        return { yil, ay, gun, iso: `${yil}-${pad(ay)}-${pad(gun)}` };
+        return { yil: yil, ay: ay, gun: gun, iso: yil + "-" + pad2(ay) + "-" + pad2(gun) };
       }
       return { yil: null, ay: null, gun: null, iso: "" };
     }
 
     function kayitlariDuzlestir(json) {
-      const out = [];
+      const out = new Array();
       const ekle = (m, progAd, sezonHint, idx) => {
         if (Array.isArray(m)) {
-          const [tarih, ev, deplasman, skor, sonuc] = m;
-          const t = tarihParcala(tarih, sezonHint);
+          const t = tarihParcala(m[0], sezonHint);
           out.push({
             program: progAd || "",
             sira: idx + 1,
-            ev: ev || "",
-            deplasman: deplasman || "",
+            ev: m[1] || "",
+            deplasman: m[2] || "",
             saat: "",
-            skor: skor || "-",
-            sonuc: sonuc || "-",
-            ...t
+            skor: m[3] || "-",
+            sonuc: m[4] || "-",
+            yil: t.yil,
+            ay: t.ay,
+            gun: t.gun,
+            iso: t.iso
           });
           return;
         }
         const t = tarihParcala(m.tarih || m.date || m.gun, m.sezon || sezonHint);
+        const parca = m.mac ? String(m.mac).split("-") : new Array();
         out.push({
           program: m.program || progAd || "",
-          sira: Number(m.sira ?? m.order ?? idx + 1),
-          ev: m.ev || m.home || (m.mac ? String(m.mac).split("-")[0].trim() : ""),
-          deplasman: m.deplasman || m.away || (m.mac ? String(m.mac).split("-").slice(1).join("-").trim() : ""),
+          sira: Number(m.sira !== undefined ? m.sira : (m.order !== undefined ? m.order : idx + 1)),
+          ev: m.ev || m.home || (parca[0] ? parca[0].trim() : ""),
+          deplasman: m.deplasman || m.away || (parca.length > 1 ? parca.slice(1).join("-").trim() : ""),
           saat: m.saat || m.time || "",
           skor: m.skor || m.score || "-",
           sonuc: m.sonuc || m.result || "-",
-          ...t
+          yil: t.yil,
+          ay: t.ay,
+          gun: t.gun,
+          iso: t.iso
         });
       };
 
@@ -261,44 +269,66 @@
           if (item && Array.isArray(item.maclar)) {
             item.maclar.forEach((m, j) => ekle(m, item.program || item.baslik || "", item.sezon, j));
           } else {
-            ekle(item, item?.program || "", item?.sezon, i);
+            ekle(item, item && item.program ? item.program : "", item ? item.sezon : "", i);
           }
         });
       } else if (json && Array.isArray(json.programlar)) {
         json.programlar.forEach((p) => {
-          (p.maclar || []).forEach((m, j) => ekle(m, p.program || p.baslik || "", p.sezon, j));
-        });
-      } else if (json && Array.isArray(json.sezonlar)) {
-        json.sezonlar.forEach((s) => {
-          (s.programlar || s.haftalar || []).forEach((p) => {
-            (p.maclar || []).forEach((m, j) => ekle(m, p.program || p.baslik || "", s.sezon, j));
-          });
-        });
-      }
+          if (Array.isArray(p.maclar)) {
+p.maclar.forEach((m, j) => ekle(m, p.program || p.baslik || "", p.sezon, j));
+}
+});
+} else if (json && Array.isArray(json.sezonlar)) {
+json.sezonlar.forEach((s) => {
+const liste = s.programlar || s.haftalar;
+if (Array.isArray(liste)) {
+liste.forEach((p) => {
+if (Array.isArray(p.maclar)) {
+p.maclar.forEach((m, j) => ekle(m, p.program || p.baslik || "", s.sezon, j));
+}
+});
+}
+});
+}
 return out;
 }
-let tumMaclar = [];
-const el = (id) => document.getElementById(id);
-function secenekleriDoldur() {
-const yillar = [...new Set(tumMaclar.map((m) => m.yil).filter(Boolean))].sort((a, b) => b - a);
-el("yilFilter").innerHTML = <option value="all">Tüm Zamanlar</option> +
-yillar.map((y) => <option value="${y}">${y}</option>).join("");
-el("ayFilter").innerHTML = <option value="all">Tüm Aylar</option> +
-AYLAR.map((ad, i) => <option value="${i + 1}">${ad}</option>).join("");
-el("gunFilter").innerHTML = <option value="all">Tüm Günler</option> +
-Array.from({ length: 31 }, (_, i) => <option value="${i + 1}">${i + 1}</option>).join("");
-const siralar = [...new Set(tumMaclar.map((m) => m.sira).filter(Boolean))].sort((a, b) => a - b);
-const maxSira = Math.max(15, ...(siralar.length ? siralar : [15]));
-el("siraFilter").innerHTML = <option value="all">Tüm Sıralar</option> +
-Array.from({ length: maxSira }, (_, i) => <option value="${i + 1}">${i + 1}. Sıra</option>).join("");
-const saatler = [...new Set(tumMaclar.map((m) => m.saat).filter(Boolean))].sort();
-el("saatFilter").innerHTML = <option value="all">Tüm Saatler</option> +
-saatler.map((s) => <option value="${s}">${s}</option>).join("");
+function secenekEkle(selectEl, val, label) {
+const opt = document.createElement("option");
+opt.value = String(val);
+opt.textContent = String(label);
+selectEl.appendChild(opt);
 }
-function kacis(metin) {
-const div = document.createElement("div");
-div.textContent = String(metin ?? "");
-return div.innerHTML;
+function secenekleriDoldur() {
+const yilSel = el("yilFilter");
+yilSel.innerHTML = "";
+secenekEkle(yilSel, "all", "Tüm Zamanlar");
+const yillar = Array.from(new Set(tumMaclar.map((m) => m.yil).filter(Boolean))).sort((a, b) => b - a);
+yillar.forEach((y) => secenekEkle(yilSel, y, y));
+const aySel = el("ayFilter");
+aySel.innerHTML = "";
+secenekEkle(aySel, "all", "Tüm Aylar");
+AYLAR.forEach((ad, i) => secenekEkle(aySel, i + 1, ad));
+const gunSel = el("gunFilter");
+gunSel.innerHTML = "";
+secenekEkle(gunSel, "all", "Tüm Günler");
+for (let g = 1; g <= 31; g++) {
+secenekEkle(gunSel, g, g);
+}
+const siraSel = el("siraFilter");
+siraSel.innerHTML = "";
+secenekEkle(siraSel, "all", "Tüm Sıralar");
+let maxSira = 15;
+tumMaclar.forEach((m) => {
+if (m.sira && m.sira > maxSira) maxSira = m.sira;
+});
+for (let s = 1; s <= maxSira; s++) {
+secenekEkle(siraSel, s, s + ". Sıra");
+}
+const saatSel = el("saatFilter");
+saatSel.innerHTML = "";
+secenekEkle(saatSel, "all", "Tüm Saatler");
+const saatler = Array.from(new Set(tumMaclar.map((m) => m.saat).filter(Boolean))).sort();
+saatler.forEach((st) => secenekEkle(saatSel, st, st));
 }
 function listeyiCiz() {
 const yil = el("yilFilter").value;
@@ -314,42 +344,74 @@ const sonuc = tumMaclar
 .filter((m) => gun === "all" || String(m.gun) === gun)
 .filter((m) => sira === "all" || String(m.sira) === sira)
 .filter((m) => saat === "all" || m.saat === saat)
-.filter((m) => !q || trNorm(${m.ev} ${m.deplasman}).includes(q))
+.filter((m) => !q || trNorm(m.ev + " " + m.deplasman).includes(q))
 .sort((a, b) => b.iso.localeCompare(a.iso) || a.sira - b.sira);
-el("countText").textContent = ${sonuc.length} maç bulundu (tüm programlar otomatik tarandı);
+el("countText").textContent = sonuc.length + " maç bulundu (tüm programlar otomatik tarandı)";
 const tbody = el("tbody");
+tbody.innerHTML = "";
 if (!sonuc.length) {
-tbody.innerHTML = <tr><td colspan="6" class="empty-state">Seçilen filtrelere uygun maç bulunamadı.</td></tr>;
+const tr = document.createElement("tr");
+const td = document.createElement("td");
+td.colSpan = 6;
+td.className = "empty-state";
+td.textContent = "Seçilen filtrelere uygun maç bulunamadı.";
+tr.appendChild(td);
+tbody.appendChild(tr);
 return;
 }
 const farkliProgramVar = new Set(sonuc.map((m) => m.program).filter(Boolean)).size > 1;
-tbody.innerHTML = sonuc.map((m) => {
-const tarihYazi = m.gun && m.ay ? ${m.gun} ${AYLAR[m.ay - 1]} ${m.yil} : "-";
-const progEtiket = farkliProgramVar && m.program ? <span class="prog-tag">${kacis(m.program)}</span> : "";
+sonuc.forEach((m) => {
+const tr = document.createElement("tr");
+const tdSira = document.createElement("td");
+tdSira.className = "sira-cell";
+tdSira.textContent = String(m.sira);
+tr.appendChild(tdSira);
+const tdMac = document.createElement("td");
+tdMac.textContent = m.ev + " - " + m.deplasman;
+if (farkliProgramVar && m.program) {
+const tag = document.createElement("span");
+tag.className = "prog-tag";
+tag.textContent = m.program;
+tdMac.appendChild(tag);
+}
+tr.appendChild(tdMac);
+const tdTarih = document.createElement("td");
+tdTarih.textContent = m.gun && m.ay ? (m.gun + " " + AYLAR[m.ay - 1] + " " + m.yil) : "-";
+tr.appendChild(tdTarih);
+const tdSaat = document.createElement("td");
+tdSaat.textContent = m.saat || "-";
+tr.appendChild(tdSaat);
+const tdSkor = document.createElement("td");
+tdSkor.textContent = m.skor || "-";
+tr.appendChild(tdSkor);
+const tdSonuc = document.createElement("td");
 const resVal = String(m.sonuc || "-").trim();
-const resClass = resVal === "-" ? "res empty" : resVal.startsWith("N") ? "res noter" : "res";
-return `
-${kacis(m.sira)}
-\({kacis(m.ev)} - \){kacis(m.deplasman)}${progEtiket}${kacis(tarihYazi)}${kacis(m.saat || "-")}${kacis(m.skor || "-")}${kacis(resVal)}`;
-}).join("");
+const badge = document.createElement("span");
+badge.className = resVal === "-" ? "res empty" : (resVal.startsWith("N") ? "res noter" : "res");
+badge.textContent = resVal;
+tdSonuc.appendChild(badge);
+tr.appendChild(tdSonuc);
+tbody.appendChild(tr);
+});
 }
 async function baslat() {
-const adayDosyalar = ["data.json", "data/program.json", "data/maclar.json"];
+const adayDosyalar = new Array("data.json", "data/program.json", "data/maclar.json");
 let yuklendi = false;
-for (const dosya of adayDosyalar) {
+for (let i = 0; i < adayDosyalar.length; i++) {
+const dosya = adayDosyalar[i];
 try {
-const res = await fetch(${dosya}?t=${Date.now()});
+const res = await fetch(dosya + "?t=" + Date.now());
 if (res.ok) {
 const json = await res.json();
 const duz = kayitlariDuzlestir(json);
 if (duz.length) {
 tumMaclar = duz;
-el("sourceNote").textContent = Kaynak: ${dosya};
+el("sourceNote").textContent = "Kaynak: " + dosya;
 yuklendi = true;
 break;
 }
 }
-} catch (_) {}
+} catch (err) {}
 }
 if (!yuklendi) {
 tumMaclar = kayitlariDuzlestir(YEDEK_VERI);
@@ -358,12 +420,12 @@ el("sourceNote").textContent = "Örnek veri gösteriliyor";
 secenekleriDoldur();
 listeyiCiz();
 }
-["yilFilter", "ayFilter", "gunFilter", "siraFilter", "saatFilter"].forEach((id) => {
+new Array("yilFilter", "ayFilter", "gunFilter", "siraFilter", "saatFilter").forEach((id) => {
 el(id).addEventListener("change", listeyiCiz);
 });
 el("takimFilter").addEventListener("input", listeyiCiz);
 el("clearBtn").addEventListener("click", () => {
-["yilFilter", "ayFilter", "gunFilter", "siraFilter", "saatFilter"].forEach((id) => {
+new Array("yilFilter", "ayFilter", "gunFilter", "siraFilter", "saatFilter").forEach((id) => {
 el(id).value = "all";
 });
 el("takimFilter").value = "";
