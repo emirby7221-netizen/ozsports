@@ -371,16 +371,59 @@ const ay = el("ayFilter").value;
 const gun = el("gunFilter").value;
 const sira = el("siraFilter").value;
 const saat = el("saatFilter").value;
-const q = trNorm(el("takimFilter").value);
-el("siraFilter").classList.toggle("sira-active", sira !== "all");
-const sonuc = tumMaclar
-.filter((m) => yil === "all" || String(m.yil) === yil)
-.filter((m) => ay === "all" || String(m.ay) === ay)
-.filter((m) => gun === "all" || String(m.gun) === gun)
-.filter((m) => sira === "all" || String(m.sira) === sira)
-.filter((m) => saat === "all" || m.saat === saat)
-.filter((m) => !q || trNorm(m.ev + " " + m.deplasman).includes(q))
-.sort((a, b) => b.iso.localeCompare(a.iso) || a.sira - b.sira);
+      let kalan = trNorm(el("takimFilter").value);
+      let qYil = null;
+      let qAy = null;
+      let qGun = null;
+      let qSira = null;
+      let qSaat = null;
+
+      kalan = kalan.replace(/(\d{1,2})\s*(?:\.\s*(?:ci|cı|cu|cü)?\s*|'\s*(?:inci|ıncı|uncu|üncü)?\s*)?s[ıi]ra\b/g, function (_, n) {
+        qSira = Number(n);
+        return " ";
+      });
+
+      kalan = kalan.replace(/\b(\d{1,2}:\d{2})\b/g, function (_, s) {
+        qSaat = s;
+        return " ";
+      });
+
+      kalan = kalan.replace(/\b(20\d{2})\b/g, function (_, y) {
+        qYil = Number(y);
+        return " ";
+      });
+
+      kalan = kalan.replace(/\b(\d{1,2})\s+([a-zçğıöşü]{3,})\b/g, function (tam, g, ayMetin) {
+        const ayNo = AY_KISA[ayMetin.slice(0, 3)];
+        if (ayNo) {
+          qGun = Number(g);
+          qAy = ayNo;
+          return " ";
+        }
+        return tam;
+      });
+
+      const kelimeler = kalan.split(/\s+/).filter(Boolean);
+      const takimKelimeleri = new Array();
+      for (let i = 0; i < kelimeler.length; i++) {
+        const k = kelimeler[i];
+        const ayTek = k.length >= 3 ? AY_KISA[k.slice(0, 3)] : null;
+        if (!qAy && ayTek) {
+          qAy = ayTek;
+        } else {
+          takimKelimeleri.push(k);
+        }
+      }
+      const qTakim = takimKelimeleri.join(" ");
+
+      const sonuc = tumMaclar
+        .filter((m) => (qYil ? m.yil === qYil : (yil === "all" || String(m.yil) === yil)))
+        .filter((m) => (qAy ? m.ay === qAy : (ay === "all" || String(m.ay) === ay)))
+        .filter((m) => (qGun ? m.gun === qGun : (gun === "all" || String(m.gun) === gun)))
+        .filter((m) => (qSira ? m.sira === qSira : (sira === "all" || String(m.sira) === sira)))
+        .filter((m) => (qSaat ? m.saat === qSaat : (saat === "all" || m.saat === saat)))
+        .filter((m) => !qTakim || trNorm(m.ev + " " + m.deplasman).includes(qTakim))
+        .sort((a, b) => b.iso.localeCompare(a.iso) || a.sira - b.sira);
 el("countText").textContent = sonuc.length + " maç bulundu (tüm programlar otomatik tarandı)";
 const tbody = el("tbody");
 tbody.innerHTML = "";
