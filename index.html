@@ -132,16 +132,89 @@
       padding: 32px 12px;
       font-size: 14px;
     }
+     .panel {
+   background: rgba(20, 21, 25, 0.78);
+   border: 1px solid rgba(212, 175, 55, 0.28);
+   backdrop-filter: blur(18px) saturate(140%);
+   -webkit-backdrop-filter: blur(18px) saturate(140%);
+   color: #f5f5f7;
+   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+ }
+ .panel .filters {
+   border-bottom-color: rgba(255, 255, 255, 0.12);
+ }
+ .panel select,
+ .panel input {
+   background: rgba(255, 255, 255, 0.08);
+   border-color: rgba(255, 255, 255, 0.16);
+   color: #f5f5f7;
+ }
+ .panel select option {
+   background: #1b1d22;
+   color: #f5f5f7;
+ }
+ .panel input::placeholder {
+   color: rgba(245, 245, 247, 0.58);
+ }
+ .panel .meta,
+ .panel th,
+ .panel .sub {
+   color: rgba(245, 245, 247, 0.72);
+ }
+ .panel td {
+   border-bottom-color: rgba(255, 255, 255, 0.08);
+ }
+ .panel .prog-tag {
+   background: rgba(212, 175, 55, 0.18);
+   color: #f3d27a;
+ }
+ .oz-glass-badge {
+   display: inline-flex;
+   align-items: center;
+   gap: 10px;
+   padding: 8px 16px;
+   border-radius: 16px;
+   background: rgba(20, 21, 25, 0.72);
+   border: 1px solid rgba(212, 175, 55, 0.34);
+   backdrop-filter: blur(16px) saturate(140%);
+   -webkit-backdrop-filter: blur(16px) saturate(140%);
+   color: #ffffff;
+   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+ }
+ .live-dot {
+   width: 10px;
+   height: 10px;
+   border-radius: 999px;
+   background: #ff2d2d;
+   box-shadow: 0 0 0 0 rgba(255, 45, 45, 0.75);
+   animation: livePulse 1.5s infinite;
+   flex-shrink: 0;
+ }
+ @keyframes livePulse {
+   0% {
+     transform: scale(0.95);
+     box-shadow: 0 0 0 0 rgba(255, 45, 45, 0.75);
+   }
+   70% {
+     transform: scale(1.1);
+     box-shadow: 0 0 0 9px rgba(255, 45, 45, 0);
+   }
+   100% {
+     transform: scale(0.95);
+     box-shadow: 0 0 0 0 rgba(255, 45, 45, 0);
+   }
+ }
   </style>
 </head>
 <body>
    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
    <div>
-     <h1 style="margin:0;font-size:32px;letter-spacing:-0.02em;">OzSports</h1>
+     <h1 class="oz-glass-badge" style="margin:0;font-size:30px;letter-spacing:-0.02em;"><span class="live-dot"></span>OzSports</h1>
      <p class="sub" style="margin:4px 0 0;">Spor Toto Maç Listesi ve Programı</p>
    </div>
    <button id="temaBtn" class="clear" type="button">Koyu Tema</button>
  </div>
+  <div class="panel">
       <div class="filters">
         <select id="yilFilter" aria-label="Yıl">
           <option value="all">Tüm Zamanlar</option>
