@@ -227,19 +227,34 @@
       return { yil: null, ay: null, gun: null, iso: "" };
     }
 
+    function ilkDolu(obj, keys) {
+      for (let i = 0; i < keys.length; i++) {
+        const v = obj[keys[i]];
+        if (v !== undefined && v !== null && String(v).trim() !== "") return v;
+      }
+      return "";
+    }
+
+    function macSatiriMi(obj) {
+      if (!obj || typeof obj !== "object" || Array.isArray(obj)) return false;
+      const ev = ilkDolu(obj, ["ev", "evSahibi", "ev_sahibi", "home", "homeTeam", "takim1", "mac", "match", "karsilasma"]);
+      return Boolean(ev);
+    }
+
     function kayitlariDuzlestir(json) {
       const out = new Array();
-      const ekle = (m, progAd, sezonHint, idx) => {
+
+      function ekle(m, progAd, sezonHint, idx) {
         if (Array.isArray(m)) {
           const t = tarihParcala(m[0], sezonHint);
           out.push({
             program: progAd || "",
             sira: idx + 1,
-            ev: m[1] || "",
-            deplasman: m[2] || "",
+            ev: String(m[1] || ""),
+            deplasman: String(m[2] || ""),
             saat: "",
-            skor: m[3] || "-",
-            sonuc: m[4] || "-",
+            skor: String(m[3] || "-"),
+            sonuc: String(m[4] || "-"),
             yil: t.yil,
             ay: t.ay,
             gun: t.gun,
@@ -247,51 +262,61 @@
           });
           return;
         }
-        const t = tarihParcala(m.tarih || m.date || m.gun, m.sezon || sezonHint);
-        const parca = m.mac ? String(m.mac).split("-") : new Array();
+        const rawTarih = ilkDolu(m, ["tarih", "date", "macGunu", "mac_gunu", "gun", "tarihSaat"]);
+        const rawSezon = ilkDolu(m, ["sezon", "season", "yil", "year"]) || sezonHint;
+        const t = tarihParcala(rawTarih, rawSezon);
+        const birlesik = String(ilkDolu(m, ["mac", "match", "karsilasma"]) || "");
+        const parca = birlesik ? birlesik.split(/\s*[-–]\s*/) : new Array();
+        const rawSira = ilkDolu(m, ["sira", "no", "index", "order", "id"]);
+        const numSira = Number(String(rawSira).replace(/\D+/g, ""));
+        const rawSaat = String(ilkDolu(m, ["saat", "time", "saati"]) || "");
+        const saatMatch = rawSaat.match(/\d{1,2}:\d{2}/) || String(rawTarih).match(/\d{1,2}:\d{2}/);
+
         out.push({
-          program: m.program || progAd || "",
-          sira: Number(m.sira !== undefined ? m.sira : (m.order !== undefined ? m.order : idx + 1)),
-          ev: m.ev || m.home || (parca[0] ? parca[0].trim() : ""),
-          deplasman: m.deplasman || m.away || (parca.length > 1 ? parca.slice(1).join("-").trim() : ""),
-          saat: m.saat || m.time || "",
-          skor: m.skor || m.score || "-",
-          sonuc: m.sonuc || m.result || "-",
+          program: String(ilkDolu(m, ["program", "hafta", "baslik", "title"]) || progAd || ""),
+          sira: numSira > 0 ? numSira : (idx + 1),
+          ev: String(ilkDolu(m, ["ev", "evSahibi", "ev_sahibi", "home", "homeTeam", "takim1"]) || parca[0] || "").trim(),
+          deplasman: String(ilkDolu(m, ["deplasman", "dep", "konuk", "away", "awayTeam", "takim2"]) || (parca.length > 1 ? parca.slice(1).join(" - ") : "")).trim(),
+          saat: saatMatch ? saatMatch[0] : "",
+          skor: String(ilkDolu(m, ["skor", "score", "macSkoru"]) || "-").trim(),
+          sonuc: String(ilkDolu(m, ["sonuc", "result", "toto", "tahmin"]) || "-").trim(),
           yil: t.yil,
           ay: t.ay,
           gun: t.gun,
           iso: t.iso
         });
-      };
+      }
 
-      if (Array.isArray(json)) {
-        json.forEach((item, i) => {
-          if (item && Array.isArray(item.maclar)) {
-            item.maclar.forEach((m, j) => ekle(m, item.program || item.baslik || "", item.sezon, j));
+      function tara(node, progAd, sezonHint, derinlik) {
+        if (!node || derinlik > 6) return;
+        if (Array.isArray(node)) {
+          if (node.length && (macSatiriMi(node[0]) || (Array.isArray(node[0]) && node[0].length >= 3))) {
+            node.forEach((m, i) => ekle(m, progAd, sezonHint, i));
           } else {
-            ekle(item, item && item.program ? item.program : "", item ? item.sezon : "", i);
+            node.forEach((item) => tara(item, progAd, sezonHint, derinlik + 1));
           }
-        });
-      } else if (json && Array.isArray(json.programlar)) {
-        json.programlar.forEach((p) => {
-          if (Array.isArray(p.maclar)) {
-p.maclar.forEach((m, j) => ekle(m, p.program || p.baslik || "", p.sezon, j));
-}
-});
-} else if (json && Array.isArray(json.sezonlar)) {
-json.sezonlar.forEach((s) => {
-const liste = s.programlar || s.haftalar;
-if (Array.isArray(liste)) {
-liste.forEach((p) => {
-if (Array.isArray(p.maclar)) {
-p.maclar.forEach((m, j) => ekle(m, p.program || p.baslik || "", s.sezon, j));
-}
-});
-}
-});
-}
-return out;
-}
+          return;
+        }
+        if (typeof node === "object") {
+          const yeniProg = String(ilkDolu(node, ["program", "programAdi", "hafta", "baslik", "ad", "name", "title"]) || progAd || "");
+          const yeniSezon = String(ilkDolu(node, ["sezon", "season"]) || sezonHint || "");
+          const anahtarlar = Object.keys(node);
+          for (let i = 0; i < anahtarlar.length; i++) {
+            const k = anahtarlar[i];
+            const val = node[k];
+            if (val && typeof val === "object") {
+              const ipucuSezon = /\d{4}/.test(k) ? k : yeniSezon;
+              const ipucuProg = /program|hafta/i.test(k) ? k : yeniProg;
+              tara(val, ipucuProg, ipucuSezon, derinlik + 1);
+            }
+          }
+        }
+      }
+
+      tara(json, "", "", 0);
+      return out;
+    }
+
 function secenekEkle(selectEl, val, label) {
 const opt = document.createElement("option");
 opt.value = String(val);
