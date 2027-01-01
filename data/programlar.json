@@ -131,8 +131,8 @@
     {
       "sezon": "2026/2027",
       "hafta": 25,
-      "durum": "Oyunda",
-      "kapanis": "",
+      "durum": "Sonuçlandı",
+      "kapanis": "29 Aralık Salı 22:25",
       "maclar": [
         {
           "sira": 1,
@@ -164,7 +164,7 @@
           "gun": "30 Ara Çar",
           "saat": "22:30",
           "skor": "1 - 3",
-          "sonuc": "-"
+          "sonuc": "2"
         },
         {
           "sira": 5,
@@ -172,7 +172,7 @@
           "gun": "30 Ara Çar",
           "saat": "22:30",
           "skor": "0 - 2",
-          "sonuc": "-"
+          "sonuc": "2"
         },
         {
           "sira": 6,
@@ -180,7 +180,7 @@
           "gun": "30 Ara Çar",
           "saat": "22:30",
           "skor": "1 - 2",
-          "sonuc": "-"
+          "sonuc": "2"
         },
         {
           "sira": 7,
@@ -188,7 +188,7 @@
           "gun": "30 Ara Çar",
           "saat": "22:30",
           "skor": "2 - 0",
-          "sonuc": "-"
+          "sonuc": "1"
         },
         {
           "sira": 8,
@@ -196,7 +196,7 @@
           "gun": "30 Ara Çar",
           "saat": "22:30",
           "skor": "2 - 2",
-          "sonuc": "-"
+          "sonuc": "0"
         },
         {
           "sira": 9,
@@ -204,7 +204,7 @@
           "gun": "30 Ara Çar",
           "saat": "23:15",
           "skor": "2 - 5",
-          "sonuc": "-"
+          "sonuc": "2"
         },
         {
           "sira": 10,
@@ -212,7 +212,7 @@
           "gun": "30 Ara Çar",
           "saat": "23:15",
           "skor": "0 - 4",
-          "sonuc": "-"
+          "sonuc": "2"
         },
         {
           "sira": 11,
@@ -19330,6 +19330,126 @@
     },
     {
       "sezon": "2023/2024",
+      "hafta": 33,
+      "durum": "Sonuçlandı",
+      "kapanis": "15 Mart Cuma 20:25",
+      "maclar": [
+        {
+          "sira": 1,
+          "mac": "Mısırlı.com.tr Fatih Karagümrük - Tümosan Konyaspor",
+          "gun": "15 Mar Cum",
+          "saat": "20:30",
+          "skor": "1 - 1",
+          "sonuc": "0"
+        },
+        {
+          "sira": 2,
+          "mac": "Orfa Yapı Pendikspor - İstanbulspor",
+          "gun": "15 Mar Cum",
+          "saat": "20:30",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 3,
+          "mac": "Corendon Alanyaspor - Metro Holding Kayserispor",
+          "gun": "16 Mar Cmt",
+          "saat": "13:30",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 4,
+          "mac": "MKE Ankaragücü - İstanbul Başakşehir",
+          "gun": "16 Mar Cmt",
+          "saat": "16:00",
+          "skor": "2 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 5,
+          "mac": "Beşiktaş - Antalyaspor",
+          "gun": "16 Mar Cmt",
+          "saat": "20:30",
+          "skor": "1 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 6,
+          "mac": "Çaykur Rizespor - Gaziantep FK",
+          "gun": "17 Mar Paz",
+          "saat": "13:30",
+          "skor": "3 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 7,
+          "mac": "Hatayspor - Samsunspor",
+          "gun": "17 Mar Paz",
+          "saat": "16:00",
+          "skor": "3 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 8,
+          "mac": "Kasımpaşa - Galatasaray",
+          "gun": "17 Mar Paz",
+          "saat": "16:00",
+          "skor": "3 - 4",
+          "sonuc": "2"
+        },
+        {
+          "sira": 9,
+          "mac": "Adana Demirspor - Ekenler Beton Sivasspor",
+          "gun": "16 Mar Cmt",
+          "saat": "20:30",
+          "skor": "4 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 10,
+          "mac": "Trabzonspor - Fenerbahçe",
+          "gun": "17 Mar Paz",
+          "saat": "20:30",
+          "skor": "2 - 3",
+          "sonuc": "2"
+        },
+        {
+          "sira": 11,
+          "mac": "Borussia Dortmund - Eintracht Frankfurt",
+          "gun": "17 Mar Paz",
+          "saat": "19:30",
+          "skor": "3 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 12,
+          "mac": "Rennes - Marsilya",
+          "gun": "17 Mar Paz",
+          "saat": "19:05",
+          "skor": "2 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 13,
+          "mac": "Villarreal - Valencia",
+          "gun": "17 Mar Paz",
+          "saat": "18:15",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 14,
+          "mac": "Udinese - Torino",
+          "gun": "16 Mar Cmt",
+          "saat": "17:00",
+          "skor": "0 - 2",
+          "sonuc": "2"
+        }
+      ]
+    },
+    {
+      "sezon": "2023/2024",
       "hafta": 32,
       "durum": "Sonuçlandı",
       "kapanis": "8 Mart Cuma 19:55",
@@ -22909,6 +23029,126 @@
           "saat": "03:45",
           "skor": "5 - 1",
           "sonuc": "1"
+        }
+      ]
+    },
+    {
+      "sezon": "2023/2024",
+      "hafta": 4,
+      "durum": "Sonuçlandı",
+      "kapanis": "1 Eylül Cuma 20:55",
+      "maclar": [
+        {
+          "sira": 1,
+          "mac": "Kasımpaşa - Trabzonspor",
+          "gun": "01 Eyl Cum",
+          "saat": "21:00",
+          "skor": "1 - 5",
+          "sonuc": "2"
+        },
+        {
+          "sira": 2,
+          "mac": "Çaykur Rizespor - Mısırlı.com.tr Fatih Karagümrük",
+          "gun": "01 Eyl Cum",
+          "saat": "21:00",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 3,
+          "mac": "İstanbul Başakşehir - Tümosan Konyaspor",
+          "gun": "02 Eyl Cmt",
+          "saat": "19:15",
+          "skor": "0 - 1",
+          "sonuc": "2"
+        },
+        {
+          "sira": 4,
+          "mac": "Orfa Yapı Pendikspor - Corendon Alanyaspor",
+          "gun": "02 Eyl Cmt",
+          "saat": "19:15",
+          "skor": "1 - 1",
+          "sonuc": "0"
+        },
+        {
+          "sira": 5,
+          "mac": "Gaziantep FK - Galatasaray",
+          "gun": "02 Eyl Cmt",
+          "saat": "21:45",
+          "skor": "0 - 3",
+          "sonuc": "2"
+        },
+        {
+          "sira": 6,
+          "mac": "Antalyaspor - Metro Holding Kayserispor",
+          "gun": "02 Eyl Cmt",
+          "saat": "21:45",
+          "skor": "1 - 1",
+          "sonuc": "0"
+        },
+        {
+          "sira": 7,
+          "mac": "Beşiktaş - Ekenler Beton Sivasspor",
+          "gun": "03 Eyl Paz",
+          "saat": "19:15",
+          "skor": "2 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 8,
+          "mac": "Samsunspor - İstanbulspor",
+          "gun": "03 Eyl Paz",
+          "saat": "19:15",
+          "skor": "-",
+          "sonuc": "N 1"
+        },
+        {
+          "sira": 9,
+          "mac": "MKE Ankaragücü - Fenerbahçe",
+          "gun": "03 Eyl Paz",
+          "saat": "21:45",
+          "skor": "0 - 1",
+          "sonuc": "2"
+        },
+        {
+          "sira": 10,
+          "mac": "Hatayspor - Adana Demirspor",
+          "gun": "03 Eyl Paz",
+          "saat": "21:45",
+          "skor": "3 - 3",
+          "sonuc": "0"
+        },
+        {
+          "sira": 11,
+          "mac": "M'gladbach - Bayern Münih",
+          "gun": "02 Eyl Cmt",
+          "saat": "19:30",
+          "skor": "1 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 12,
+          "mac": "Olympique Lyon - Paris St Germain",
+          "gun": "03 Eyl Paz",
+          "saat": "21:45",
+          "skor": "1 - 4",
+          "sonuc": "2"
+        },
+        {
+          "sira": 13,
+          "mac": "Arsenal - Manchester United",
+          "gun": "03 Eyl Paz",
+          "saat": "18:30",
+          "skor": "3 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 14,
+          "mac": "Roma - Milan",
+          "gun": "01 Eyl Cum",
+          "saat": "21:45",
+          "skor": "1 - 2",
+          "sonuc": "2"
         }
       ]
     },
@@ -26498,6 +26738,454 @@
     },
     {
       "sezon": "2022/2023",
+      "hafta": 28,
+      "durum": "Sonuçlandı",
+      "kapanis": "11 Şubat Cumartesi 14:55",
+      "maclar": [
+        {
+          "sira": 1,
+          "mac": "Kasımpaşa - Antalyaspor",
+          "gun": "06 Mar Pzt",
+          "saat": "20:00",
+          "skor": "3 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 2,
+          "mac": "Beşiktaş - MKE Ankaragücü",
+          "gun": "05 Mar Paz",
+          "saat": "19:00",
+          "skor": "2 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 3,
+          "mac": "Mısırlı.com.tr Fatih Karagümrük - Ekenler Beton Sivasspor",
+          "gun": "04 Mar Cmt",
+          "saat": "13:30",
+          "skor": "4 - 3",
+          "sonuc": "1"
+        },
+        {
+          "sira": 4,
+          "mac": "Corendon Alanyaspor - İstanbul Başakşehir",
+          "gun": "03 Mar Cum",
+          "saat": "20:00",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 5,
+          "mac": "Trabzonspor - Eminevim Ümraniyespor",
+          "gun": "04 Mar Cmt",
+          "saat": "16:00",
+          "skor": "1 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 6,
+          "mac": "Tümosan Konyaspor - Giresunspor",
+          "gun": "05 Mar Paz",
+          "saat": "16:00",
+          "skor": "0 - 0",
+          "sonuc": "0"
+        },
+        {
+          "sira": 7,
+          "mac": "Adana Demirspor - Hatayspor",
+          "gun": "04 Mar Cmt",
+          "saat": "21:00",
+          "skor": "-",
+          "sonuc": "N 2"
+        },
+        {
+          "sira": 8,
+          "mac": "Metro Holding Kayserispor - Fenerbahçe",
+          "gun": "04 Mar Cmt",
+          "saat": "19:00",
+          "skor": "1 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 9,
+          "mac": "Gaziantep FK - Galatasaray",
+          "gun": "05 Mar Paz",
+          "saat": "00:00",
+          "skor": "-",
+          "sonuc": "N 2"
+        },
+        {
+          "sira": 10,
+          "mac": "Monaco - Paris St Germain",
+          "gun": "11 Şub Cmt",
+          "saat": "16:00",
+          "skor": "3 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 11,
+          "mac": "Arsenal - Brentford",
+          "gun": "11 Şub Cmt",
+          "saat": "15:00",
+          "skor": "1 - 1",
+          "sonuc": "0"
+        },
+        {
+          "sira": 12,
+          "mac": "Villarreal - Barcelona",
+          "gun": "12 Şub Paz",
+          "saat": "20:00",
+          "skor": "0 - 1",
+          "sonuc": "2"
+        },
+        {
+          "sira": 13,
+          "mac": "Lazio - Atalanta",
+          "gun": "11 Şub Cmt",
+          "saat": "19:45",
+          "skor": "0 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 14,
+          "mac": "Juventus - Fiorentina",
+          "gun": "12 Şub Paz",
+          "saat": "17:00",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        }
+      ]
+    },
+    {
+      "sezon": "2022/2023",
+      "hafta": 27,
+      "durum": "Sonuçlandı",
+      "kapanis": "4 Şubat Cumartesi 13:25",
+      "maclar": [
+        {
+          "sira": 1,
+          "mac": "MKE Ankaragücü - Mısırlı.com.tr Fatih Karagümrük",
+          "gun": "04 Şub Cmt",
+          "saat": "13:30",
+          "skor": "0 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 2,
+          "mac": "Ekenler Beton Sivasspor - Beşiktaş",
+          "gun": "04 Şub Cmt",
+          "saat": "16:00",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 3,
+          "mac": "Antalyaspor - Gaziantep FK",
+          "gun": "04 Şub Cmt",
+          "saat": "19:00",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 4,
+          "mac": "İstanbulspor - Corendon Alanyaspor",
+          "gun": "05 Şub Paz",
+          "saat": "13:30",
+          "skor": "2 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 5,
+          "mac": "Hatayspor - Kasımpaşa",
+          "gun": "05 Şub Paz",
+          "saat": "16:00",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 6,
+          "mac": "Galatasaray - Trabzonspor",
+          "gun": "05 Şub Paz",
+          "saat": "19:00",
+          "skor": "2 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 7,
+          "mac": "Eminevim Ümraniyespor - Adana Demirspor",
+          "gun": "26 Şub Paz",
+          "saat": "16:00",
+          "skor": "1 - 1",
+          "sonuc": "N 2"
+        },
+        {
+          "sira": 8,
+          "mac": "Fenerbahçe - Tümosan Konyaspor",
+          "gun": "25 Şub Cmt",
+          "saat": "19:00",
+          "skor": "4 - 0",
+          "sonuc": "N 1"
+        },
+        {
+          "sira": 9,
+          "mac": "Giresunspor - Metro Holding Kayserispor",
+          "gun": "25 Şub Cmt",
+          "saat": "19:00",
+          "skor": "1 - 2",
+          "sonuc": "N 1"
+        },
+        {
+          "sira": 10,
+          "mac": "Borussia Dortmund - Freiburg",
+          "gun": "04 Şub Cmt",
+          "saat": "17:30",
+          "skor": "5 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 11,
+          "mac": "Everton - Arsenal",
+          "gun": "04 Şub Cmt",
+          "saat": "15:30",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 12,
+          "mac": "Tottenham Hotspur - Manchester City",
+          "gun": "05 Şub Paz",
+          "saat": "19:30",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 13,
+          "mac": "Inter - Milan",
+          "gun": "05 Şub Paz",
+          "saat": "22:45",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        }
+      ]
+    },
+    {
+      "sezon": "2022/2023",
+      "hafta": 26,
+      "durum": "Sonuçlandı",
+      "kapanis": "27 Ocak Cuma 19:55",
+      "maclar": [
+        {
+          "sira": 1,
+          "mac": "Beşiktaş - Corendon Alanyaspor",
+          "gun": "27 Oca Cum",
+          "saat": "20:00",
+          "skor": "3 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 2,
+          "mac": "Ekenler Beton Sivasspor - Adana Demirspor",
+          "gun": "28 Oca Cmt",
+          "saat": "13:30",
+          "skor": "1 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 3,
+          "mac": "MKE Ankaragücü - Gaziantep FK",
+          "gun": "28 Oca Cmt",
+          "saat": "16:00",
+          "skor": "0 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 4,
+          "mac": "Hatayspor - Trabzonspor",
+          "gun": "28 Oca Cmt",
+          "saat": "16:00",
+          "skor": "2 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 5,
+          "mac": "Antalyaspor - Eminevim Ümraniyespor",
+          "gun": "28 Oca Cmt",
+          "saat": "19:00",
+          "skor": "3 - 2",
+          "sonuc": "1"
+        },
+        {
+          "sira": 6,
+          "mac": "Giresunspor - Galatasaray",
+          "gun": "28 Oca Cmt",
+          "saat": "19:00",
+          "skor": "0 - 4",
+          "sonuc": "2"
+        },
+        {
+          "sira": 7,
+          "mac": "İstanbulspor - Metro Holding Kayserispor",
+          "gun": "29 Oca Paz",
+          "saat": "13:30",
+          "skor": "2 - 4",
+          "sonuc": "2"
+        },
+        {
+          "sira": 8,
+          "mac": "İstanbul Başakşehir - Tümosan Konyaspor",
+          "gun": "29 Oca Paz",
+          "saat": "19:00",
+          "skor": "2 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 9,
+          "mac": "Fenerbahçe - Kasımpaşa",
+          "gun": "29 Oca Paz",
+          "saat": "19:00",
+          "skor": "5 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 10,
+          "mac": "Twente - Feyenoord",
+          "gun": "29 Oca Paz",
+          "saat": "14:15",
+          "skor": "1 - 1",
+          "sonuc": "0"
+        },
+        {
+          "sira": 11,
+          "mac": "Osasuna - Atletico Madrid",
+          "gun": "29 Oca Paz",
+          "saat": "18:15",
+          "skor": "0 - 1",
+          "sonuc": "2"
+        },
+        {
+          "sira": 12,
+          "mac": "Real Madrid - Real Sociedad",
+          "gun": "29 Oca Paz",
+          "saat": "23:00",
+          "skor": "0 - 0",
+          "sonuc": "0"
+        }
+      ]
+    },
+    {
+      "sezon": "2022/2023",
+      "hafta": 24,
+      "durum": "Sonuçlandı",
+      "kapanis": "13 Ocak Cuma 18:55",
+      "maclar": [
+        {
+          "sira": 1,
+          "mac": "Adana Demirspor - MKE Ankaragücü",
+          "gun": "14 Oca Cmt",
+          "saat": "16:00",
+          "skor": "3 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 2,
+          "mac": "Antalyaspor - Giresunspor",
+          "gun": "14 Oca Cmt",
+          "saat": "13:30",
+          "skor": "2 - 2",
+          "sonuc": "0"
+        },
+        {
+          "sira": 3,
+          "mac": "Galatasaray - Hatayspor",
+          "gun": "13 Oca Cum",
+          "saat": "20:00",
+          "skor": "4 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 4,
+          "mac": "Gaziantep FK - Fenerbahçe",
+          "gun": "15 Oca Paz",
+          "saat": "19:00",
+          "skor": "1 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 5,
+          "mac": "Kasımpaşa - Mısırlı.com.tr Fatih Karagümrük",
+          "gun": "15 Oca Paz",
+          "saat": "16:00",
+          "skor": "2 - 2",
+          "sonuc": "0"
+        },
+        {
+          "sira": 6,
+          "mac": "Metro Holding Kayserispor - Ekenler Beton Sivasspor",
+          "gun": "13 Oca Cum",
+          "saat": "19:00",
+          "skor": "4 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 7,
+          "mac": "Tümosan Konyaspor - Beşiktaş",
+          "gun": "14 Oca Cmt",
+          "saat": "16:00",
+          "skor": "1 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 8,
+          "mac": "Trabzonspor - İstanbul Başakşehir",
+          "gun": "14 Oca Cmt",
+          "saat": "19:00",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 9,
+          "mac": "Eminevim Ümraniyespor - İstanbulspor",
+          "gun": "15 Oca Paz",
+          "saat": "13:30",
+          "skor": "0 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 10,
+          "mac": "Rennes - Paris St Germain",
+          "gun": "15 Oca Paz",
+          "saat": "22:45",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 11,
+          "mac": "Ajax - Twente",
+          "gun": "14 Oca Cmt",
+          "saat": "23:00",
+          "skor": "0 - 0",
+          "sonuc": "0"
+        },
+        {
+          "sira": 12,
+          "mac": "Napoli - Juventus",
+          "gun": "13 Oca Cum",
+          "saat": "22:45",
+          "skor": "5 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 13,
+          "mac": "Roma - Fiorentina",
+          "gun": "15 Oca Paz",
+          "saat": "22:45",
+          "skor": "2 - 0",
+          "sonuc": "1"
+        }
+      ]
+    },
+    {
+      "sezon": "2022/2023",
       "hafta": 23,
       "durum": "Sonuçlandı",
       "kapanis": "7 Ocak Cumartesi 15:55",
@@ -27005,6 +27693,102 @@
           "saat": "20:30",
           "skor": "0 - 2",
           "sonuc": "2"
+        }
+      ]
+    },
+    {
+      "sezon": "2022/2023",
+      "hafta": 19,
+      "durum": "Sonuçlandı",
+      "kapanis": "9 Aralık Cuma 19:55",
+      "maclar": [
+        {
+          "sira": 1,
+          "mac": "Samsunspor - Yeni Malatyaspor",
+          "gun": "09 Ara Cum",
+          "saat": "20:00",
+          "skor": "1 - 1",
+          "sonuc": "0"
+        },
+        {
+          "sira": 2,
+          "mac": "Keçtaş Ankara Keçiörengücü - Adanaspor",
+          "gun": "10 Ara Cmt",
+          "saat": "13:30",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 3,
+          "mac": "Beykoz Anadoluspor - Çaykur Rizespor",
+          "gun": "10 Ara Cmt",
+          "saat": "13:30",
+          "skor": "0 - 1",
+          "sonuc": "2"
+        },
+        {
+          "sira": 4,
+          "mac": "Denizlispor - Altay",
+          "gun": "10 Ara Cmt",
+          "saat": "16:00",
+          "skor": "2 - 1",
+          "sonuc": "1"
+        },
+        {
+          "sira": 5,
+          "mac": "Göztepe - Manisa FK",
+          "gun": "10 Ara Cmt",
+          "saat": "19:00",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 6,
+          "mac": "Boluspor - Bandırmaspor",
+          "gun": "11 Ara Paz",
+          "saat": "13:30",
+          "skor": "2 - 2",
+          "sonuc": "0"
+        },
+        {
+          "sira": 7,
+          "mac": "Gençlerbirliği - Erzurumspor FK",
+          "gun": "11 Ara Paz",
+          "saat": "16:00",
+          "skor": "1 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 8,
+          "mac": "Altınordu - Bodrum FK",
+          "gun": "11 Ara Paz",
+          "saat": "19:00",
+          "skor": "0 - 2",
+          "sonuc": "2"
+        },
+        {
+          "sira": 9,
+          "mac": "Ascoli - Genoa",
+          "gun": "11 Ara Paz",
+          "saat": "17:00",
+          "skor": "0 - 0",
+          "sonuc": "0"
+        },
+        {
+          "sira": 10,
+          "mac": "Benevento - Cittadella",
+          "gun": "11 Ara Paz",
+          "saat": "17:00",
+          "skor": "1 - 0",
+          "sonuc": "1"
+        },
+        {
+          "sira": 11,
+          "mac": "Venezia - Cosenza",
+          "gun": "11 Ara Paz",
+          "saat": "17:00",
+          "skor": "2 - 0",
+          "sonuc": "1"
         }
       ]
     },
