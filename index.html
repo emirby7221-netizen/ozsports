@@ -224,8 +224,14 @@
       if (tr) {
         const gun = Number(tr[1]);
         const ay = AY_KISA[trNorm(tr[2]).slice(0, 3)] || 1;
-        const yilMatch = String(sezonHint || "").match(/\d{4}/);
-        const yil = yilMatch ? Number(yilMatch[0]) : new Date().getFullYear();
+        const sezonEslesme = String(sezonHint || "").match(/(\d{4})\s*\/\s*(\d{4})/);
+        let yil;
+        if (sezonEslesme) {
+          yil = ay >= 7 ? Number(sezonEslesme[1]) : Number(sezonEslesme[2]);
+        } else {
+          const yilMatch = String(sezonHint || "").match(/\d{4}/);
+          yil = yilMatch ? Number(yilMatch[0]) : new Date().getFullYear();
+        }
         return { yil: yil, ay: ay, gun: gun, iso: yil + "-" + pad2(ay) + "-" + pad2(gun) };
       }
       return { yil: null, ay: null, gun: null, iso: "" };
