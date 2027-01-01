@@ -130,12 +130,13 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <span class="badge">OzSports · Otomatik Arşiv</span>
-    <h1>Spor Toto Maç Listesi ve Programı</h1>
-    <p class="sub">Tüm programlar otomatik taranır; yıl, ay, gün, saat, sıra ve takım filtreleri birlikte çalışır.</p>
-
-    <div class="panel">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+   <div>
+     <h1 style="margin:0;font-size:32px;letter-spacing:-0.02em;">OzSports</h1>
+     <p class="sub" style="margin:4px 0 0;">Spor Toto Maç Listesi ve Programı</p>
+   </div>
+   <button id="temaBtn" class="clear" type="button">Koyu Tema</button>
+ </div>
       <div class="filters">
         <select id="yilFilter" aria-label="Yıl">
           <option value="all">Tüm Zamanlar</option>
@@ -175,6 +176,9 @@
           </thead>
           <tbody id="tbody"></tbody>
         </table>
+        <p class="sub" style="margin:14px 4px 0;font-size:12px;">
+  1 Ev sahibi &nbsp;·&nbsp; 0 Beraberlik &nbsp;·&nbsp; 2 Deplasman &nbsp;·&nbsp; N1 Noter çekilişi
+</p>
       </div>
     </div>
   </div>
@@ -458,6 +462,17 @@ listeyiCiz();
 });
 baslat();
 setInterval(baslat, 5 * 60 * 1000);
+     el("temaBtn").addEventListener("click", function () {
+   const koyu = document.body.dataset.tema !== "koyu";
+   document.body.dataset.tema = koyu ? "koyu" : "acik";
+   document.documentElement.style.setProperty("--bg", koyu ? "#121316" : "#f6f4ef");
+   document.documentElement.style.setProperty("--card", koyu ? "#1b1d22" : "#ffffff");
+   document.documentElement.style.setProperty("--line", koyu ? "#2c3038" : "#e6e1d6");
+   document.documentElement.style.setProperty("--text", koyu ? "#f3f4f6" : "#1f1e1c");
+   document.documentElement.style.setProperty("--muted", koyu ? "#9ca3af" : "#6f6a60");
+   document.documentElement.style.setProperty("--soft", koyu ? "#262930" : "#efeae0");
+   el("temaBtn").textContent = koyu ? "Aydınlık" : "Koyu Tema";
+ });
   </script>
 </body>
 </html>
