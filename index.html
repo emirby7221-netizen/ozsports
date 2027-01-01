@@ -414,7 +414,15 @@ const tdSkor = document.createElement("td");
 tdSkor.textContent = m.skor || "-";
 tr.appendChild(tdSkor);
 const tdSonuc = document.createElement("td");
-const resVal = String(m.sonuc || "-").trim();
+let resVal = String(m.sonuc || "-").trim();
+if (resVal === "-" && m.skor) {
+  const skorParca = String(m.skor).match(/(\d+)\s*[-–:]\s*(\d+)/);
+  if (skorParca) {
+    const evGol = Number(skorParca[1]);
+    const depGol = Number(skorParca[2]);
+    resVal = evGol > depGol ? "1" : (evGol < depGol ? "2" : "0");
+  }
+}
 const badge = document.createElement("span");
 badge.className = resVal === "-" ? "res empty" : (resVal.startsWith("N") ? "res noter" : "res");
 badge.textContent = resVal;
